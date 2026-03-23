@@ -18,7 +18,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <CustomCursor />
-
       <EasterEgg />
       <Navbar />
       <ScrollToTop />
@@ -30,7 +29,6 @@ const Index = () => {
       <ProjectsSection />
       <SkillsSection />
       <ContactSection />
-
       <Finale />
     </div>
   );

@@ -36,6 +36,7 @@ const skillCategories = [
     skills: [
       'Flutter',
       'Dart',
+      'React Native'
     ],
   },
   {

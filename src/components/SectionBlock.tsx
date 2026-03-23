@@ -4,9 +4,10 @@ interface SectionBlockProps {
   id: string;
   title: string;
   children: ReactNode;
+  className?: string;
 }
 
-const SectionBlock = ({ id, title, children }: SectionBlockProps) => {
+const SectionBlock = ({ id, title, children, className }: SectionBlockProps) => {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -30,7 +31,7 @@ const SectionBlock = ({ id, title, children }: SectionBlockProps) => {
       ref={ref}
       className={`max-w-6xl mx-auto px-6 py-16 md:py-32 transition-all duration-700 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
+      } ${className} `}
     >
       <h2 className="section-title mb-12">{title}.</h2>
       {children}

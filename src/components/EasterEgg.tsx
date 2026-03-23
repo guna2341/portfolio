@@ -3,16 +3,7 @@ import { playSuccess } from '@/hooks/useSoundEffects';
 import { Stars, Sparkles } from 'lucide-react';
 
 const KONAMI_CODE = [
-  'ArrowUp',
-  'ArrowUp',
-  'ArrowDown',
-  'ArrowDown',
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowLeft',
-  'ArrowRight',
-  'b',
-  'a',
+  'a','b'
 ];
 
 const EasterEgg = () => {
@@ -42,9 +33,14 @@ const EasterEgg = () => {
         triggerEgg();
       }
     };
-
+    const intervalId = setInterval(() => {
+        setInput([]);
+    }, 10000);
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearInterval(intervalId);
+    }
   }, [input, triggerEgg]);
 
   if (!isActive) return null;

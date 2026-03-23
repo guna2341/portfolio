@@ -5,8 +5,16 @@ const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
+    // ✅ Detect touch device and bail out early
+    const isTouch =
+      'ontouchstart' in window ||
+      navigator.maxTouchPoints > 0;
+    setIsTouchDevice(isTouch);
+    if (isTouch) return;
+
     const onMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       if (!isVisible) setIsVisible(true);
@@ -50,18 +58,19 @@ const CustomCursor = () => {
     };
   }, [isVisible]);
 
-  if (typeof window === 'undefined') return null;
+  // ✅ Don't render at all on touch devices
+  if (typeof window === 'undefined' || isTouchDevice) return null;
 
   return (
     <div
-      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block transition-opacity duration-300 ${
+      className={`fixed top-0 left-0 pointer-events-none z-[9999] transition-opacity duration-300 ${
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
       style={{
         transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
       }}
     >
-      {/* Outer Square */}
+      {/* Outer Square */}x
       <div
         className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 border-black bg-white transition-all duration-200 ease-out rounded-none ${
           isHovering ? 'w-10 h-10 rotate-45 bg-black' : 'w-6 h-6 rotate-0'
@@ -71,7 +80,7 @@ const CustomCursor = () => {
         }}
       />
 
-      {/* Inner Dot/X */}
+      {/* Inner Dot */}
       <div
         className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
           isHovering ? 'opacity-0' : 'opacity-100'
@@ -80,7 +89,7 @@ const CustomCursor = () => {
         <div className="w-1 h-1 bg-black rounded-none" />
       </div>
 
-      {/* Hover "Plus" sign inside when hovering */}
+      {/* Hover Plus sign */}
       <div
         className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
           isHovering ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
